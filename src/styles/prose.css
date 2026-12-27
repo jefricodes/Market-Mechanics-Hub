@@ -238,3 +238,35 @@
 .prose .emdash-file {
 	border-radius: var(--radius-lg) !important;
 }
+
+/*
+  Mobile overflow guardrails: wide code, tables, and formula blocks scroll
+  inside themselves instead of widening the 375px viewport.
+*/
+.prose {
+	max-width: 100%;
+	min-width: 0;
+}
+
+.prose :is(pre, table, .emdash-table-wrapper, .emdash-code, .emdash-iframe, .emdash-embed, .katex-display, .katex) {
+	max-width: 100%;
+}
+
+.prose pre,
+.prose .emdash-table-wrapper,
+.prose .katex-display {
+	overflow-x: auto;
+	overflow-y: hidden;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior-inline: contain;
+}
+
+.prose > table {
+	display: block;
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+}
+
+.prose :is(img, video, iframe) {
+	max-width: 100%;
+}

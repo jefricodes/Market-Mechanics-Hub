@@ -2,7 +2,12 @@
 import Base from "../layouts/Base.astro";
 ---
 
-<Base title="Page not found">
+<Base
+	title="Page not found"
+	canonical={null}
+	robots="noindex, nofollow"
+	breadcrumbs={[]}
+>
 	<section class="band not-found">
 		<div class="not-found__backdrop" aria-hidden="true"></div>
 		<div class="frame not-found__inner">

@@ -1,0 +1,603 @@
+---
+// Contact form backed by POST /api/contact and the local/production D1 binding.
+// No email address or mailto link is rendered on the page.
+---
+
+<form
+	class="contact-form"
+	method="post"
+	action="/api/contact"
+	aria-labelledby="contact-form-title"
+	data-contact-form
+>
+	<div class="contact-form__header">
+		<h2 id="contact-form-title" class="contact-form__title">Send a message</h2>
+		<p class="contact-form__intro">
+			Share a factual correction, suggest an article, or ask a general question
+			about how markets work. We read every submission.
+		</p>
+	</div>
+
+	<div class="contact-form__grid">
+		<div class="contact-form__row">
+			<div class="contact-form__field">
+				<label class="contact-form__label" for="contact-name">
+					Name <span class="contact-form__required" aria-hidden="true">*</span>
+				</label>
+				<input
+					class="contact-form__control"
+					id="contact-name"
+					name="name"
+					type="text"
+					required
+					maxlength="120"
+					autocomplete="name"
+					aria-describedby="contact-name-error"
+					data-contact-field="name"
+				/>
+				<p class="contact-form__error" id="contact-name-error" data-contact-error="name"></p>
+			</div>
+
+			<div class="contact-form__field">
+				<label class="contact-form__label" for="contact-email">
+					Email <span class="contact-form__required" aria-hidden="true">*</span>
+				</label>
+				<input
+					class="contact-form__control"
+					id="contact-email"
+					name="email"
+					type="email"
+					required
+					maxlength="254"
+					autocomplete="email"
+					inputmode="email"
+					aria-describedby="contact-email-hint contact-email-error"
+					data-contact-field="email"
+				/>
+				<p class="contact-form__hint" id="contact-email-hint">
+					Used only to reply to your message.
+				</p>
+				<p class="contact-form__error" id="contact-email-error" data-contact-error="email"></p>
+			</div>
+		</div>
+
+		<div class="contact-form__field">
+			<label class="contact-form__label" for="contact-topic">
+				Topic <span class="contact-form__required" aria-hidden="true">*</span>
+			</label>
+			<select
+				class="contact-form__control"
+				id="contact-topic"
+				name="topic"
+				required
+				aria-describedby="contact-topic-error"
+				data-contact-field="topic"
+			>
+				<option value="" selected disabled>Select a topic</option>
+				<option value="Factual Correction">Factual Correction</option>
+				<option value="Article Suggestion">Article Suggestion</option>
+				<option value="General Inquiry">General Inquiry</option>
+			</select>
+			<p class="contact-form__error" id="contact-topic-error" data-contact-error="topic"></p>
+		</div>
+
+		<div class="contact-form__field">
+			<label class="contact-form__label" for="contact-message">
+				Message <span class="contact-form__required" aria-hidden="true">*</span>
+			</label>
+			<textarea
+				class="contact-form__control contact-form__message"
+				id="contact-message"
+				name="message"
+				required
+				minlength="10"
+				maxlength="2000"
+				rows="7"
+				aria-describedby="contact-message-error contact-message-count"
+				data-contact-field="message"
+			></textarea>
+			<div class="contact-form__meta">
+				<p class="contact-form__error" id="contact-message-error" data-contact-error="message"></p>
+				<span class="contact-form__counter" id="contact-message-count" aria-live="polite">
+					0 / 2000
+				</span>
+			</div>
+		</div>
+
+		<div class="contact-form__hp" aria-hidden="true">
+			<label for="contact-website">Website</label>
+			<input
+				id="contact-website"
+				name="website"
+				type="text"
+				tabindex="-1"
+				autocomplete="off"
+			/>
+		</div>
+	</div>
+
+	<p
+		class="contact-form__status"
+		data-contact-status
+		role="status"
+		aria-live="polite"
+		tabindex="-1"
+		hidden
+	></p>
+
+	<div class="contact-form__actions">
+		<button class="btn contact-form__submit" type="submit" data-contact-submit>
+			<span data-contact-submit-label>Send message</span>
+		</button>
+	</div>
+</form>
+
+<script>
+	type FieldName = "name" | "email" | "topic" | "message";
+	type ContactErrors = Partial<Record<FieldName, string>>;
+	type ContactPayload = Record<FieldName, string> & { website: string };
+	type ContactApiResponse = {
+		ok: boolean;
+		errors: ContactErrors;
+		message: string;
+	};
+
+	const FIELD_NAMES: FieldName[] = ["name", "email", "topic", "message"];
+
+	function extractServerErrors(value: unknown): ContactErrors {
+		const errors: ContactErrors = {};
+		if (typeof value !== "object" || value === null || Array.isArray(value)) {
+			return errors;
+		}
+		for (const [key, messageText] of Object.entries(value)) {
+			if (typeof messageText !== "string") continue;
+			if (key === "name" || key === "email" || key === "topic" || key === "message") {
+				errors[key] = messageText;
+			}
+		}
+		return errors;
+	}
+
+	const forms = document.querySelectorAll("[data-contact-form]");
+
+	function isValidEmail(value: string): boolean {
+		if (/\s/.test(value)) return false;
+		const parts = value.split("@");
+		if (parts.length !== 2) return false;
+		const [local, domain] = parts;
+		if (!local || !domain) return false;
+		const dot = domain.lastIndexOf(".");
+		return dot > 0 && dot < domain.length - 1;
+	}
+
+	for (const node of forms) {
+		if (!(node instanceof HTMLFormElement)) continue;
+		const form = node;
+		form.noValidate = true;
+
+		const submit = form.querySelector<HTMLButtonElement>("[data-contact-submit]");
+		const submitLabel = form.querySelector<HTMLElement>("[data-contact-submit-label]");
+		const status = form.querySelector<HTMLElement>("[data-contact-status]");
+		const message = form.querySelector<HTMLTextAreaElement>(
+			'[data-contact-field="message"]',
+		);
+		const counter = form.querySelector<HTMLElement>("#contact-message-count");
+		const website = form.querySelector<HTMLInputElement>('[name="website"]');
+
+		function getField(
+			name: string,
+		): HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement | null {
+			const control = form.querySelector(`[data-contact-field="${name}"]`);
+			if (
+				control instanceof HTMLInputElement ||
+				control instanceof HTMLSelectElement ||
+				control instanceof HTMLTextAreaElement
+			) {
+				return control;
+			}
+			return null;
+		}
+
+		function setFieldError(name: string, messageText: string) {
+			const control = getField(name);
+			const error = form.querySelector(`[data-contact-error="${name}"]`);
+			if (!control || !error) return;
+			if (messageText) {
+				control.setAttribute("aria-invalid", "true");
+				error.textContent = messageText;
+			} else {
+				control.removeAttribute("aria-invalid");
+				error.textContent = "";
+			}
+		}
+
+		function clearErrors() {
+			for (const name of FIELD_NAMES) {
+				setFieldError(name, "");
+			}
+		}
+
+		function getPayload(): ContactPayload {
+			return {
+				name: getField("name")?.value.trim() ?? "",
+				email: getField("email")?.value.trim() ?? "",
+				topic: getField("topic")?.value ?? "",
+				message: getField("message")?.value.trim() ?? "",
+				website: website?.value ?? "",
+			};
+		}
+
+		function validate(payload: ContactPayload): ContactErrors {
+			const errors: ContactErrors = {};
+			if (!payload.name) errors.name = "Please enter your name.";
+			else if (payload.name.length > 120)
+				errors.name = "Name must be 120 characters or fewer.";
+			if (!payload.email) errors.email = "Please enter your email address.";
+			else if (payload.email.length > 254)
+				errors.email = "Email address must be 254 characters or fewer.";
+			else if (!isValidEmail(payload.email))
+				errors.email = "Enter a valid email address.";
+			if (
+				!["Factual Correction", "Article Suggestion", "General Inquiry"].includes(
+					payload.topic,
+				)
+			)
+				errors.topic = "Choose a topic.";
+			if (!payload.message) errors.message = "Please enter a message.";
+			else if (payload.message.length < 10)
+				errors.message = "Message must be at least 10 characters.";
+			else if (payload.message.length > 2000)
+				errors.message = "Message must be 2000 characters or fewer.";
+			return errors;
+		}
+
+		function showErrors(errors: ContactErrors) {
+			for (const [name, text] of Object.entries(errors)) {
+				if (typeof text === "string") setFieldError(name, text);
+			}
+			const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"]');
+			if (firstInvalid) firstInvalid.focus();
+		}
+
+		function showStatus(
+			state: "loading" | "success" | "error",
+			text: string,
+			focus = false,
+		) {
+			if (!(status instanceof HTMLElement)) return;
+			status.hidden = false;
+			status.dataset.state = state;
+			status.textContent = text;
+			if (focus) status.focus();
+		}
+
+		function clearStatus() {
+			if (!(status instanceof HTMLElement)) return;
+			status.hidden = true;
+			status.textContent = "";
+			delete status.dataset.state;
+		}
+
+		function setLoading(loading: boolean) {
+			form.setAttribute("aria-busy", String(loading));
+			form.dataset.state = loading ? "loading" : "idle";
+			if (submit instanceof HTMLButtonElement) submit.disabled = loading;
+			if (submitLabel instanceof HTMLElement) {
+				submitLabel.textContent = loading ? "Sending…" : "Send message";
+			}
+		}
+
+		function updateCounter() {
+			if (!(message instanceof HTMLTextAreaElement) || !(counter instanceof HTMLElement)) {
+				return;
+			}
+			counter.textContent = `${message.value.length} / 2000`;
+		}
+
+		if (message instanceof HTMLTextAreaElement) {
+			message.addEventListener("input", updateCounter);
+		}
+		updateCounter();
+
+		for (const control of form.querySelectorAll("[data-contact-field]")) {
+			control.addEventListener("input", () => {
+				const name = control.getAttribute("data-contact-field");
+				if (name) setFieldError(name, "");
+			});
+			control.addEventListener("change", () => {
+				const name = control.getAttribute("data-contact-field");
+				if (name) setFieldError(name, "");
+			});
+		}
+
+		form.addEventListener("submit", async (event) => {
+			event.preventDefault();
+			clearStatus();
+			clearErrors();
+
+			const payload = getPayload();
+			const errors = validate(payload);
+			if (Object.keys(errors).length > 0) {
+				showErrors(errors);
+				showStatus("error", "Please check the highlighted fields and try again.");
+				return;
+			}
+
+			setLoading(true);
+			showStatus("loading", "Sending your message…");
+
+			try {
+				const response = await fetch("/api/contact", {
+					method: "POST",
+					headers: {
+						"Content-Type": "application/json",
+						Accept: "application/json",
+					},
+					body: JSON.stringify(payload),
+				});
+
+				let data: ContactApiResponse = {
+					ok: false,
+					errors: {},
+					message: "",
+				};
+				try {
+					const parsed: unknown = await response.json();
+					if (
+						typeof parsed === "object" &&
+						parsed !== null &&
+						!Array.isArray(parsed)
+					) {
+						const record: Record<string, unknown> = {};
+						for (const [key, value] of Object.entries(parsed)) {
+							record[key] = value;
+						}
+						data = {
+							ok: record.ok === true,
+							errors: extractServerErrors(record.errors),
+							message: typeof record.message === "string" ? record.message : "",
+						};
+					}
+				} catch {
+					// Keep the generic error fallback below.
+				}
+
+				if (response.ok && data.ok) {
+					form.reset();
+					clearErrors();
+					updateCounter();
+					showStatus(
+						"success",
+						"Thanks — your message has been received. We'll be in touch if a reply is needed.",
+						true,
+					);
+				} else if (response.status === 400 && Object.keys(data.errors).length > 0) {
+					showErrors(data.errors);
+					showStatus(
+						"error",
+						"Please check the highlighted fields and try again.",
+						true,
+					);
+				} else {
+					showStatus(
+						"error",
+						data.message || "Something went wrong. Please try again.",
+						true,
+					);
+				}
+			} catch {
+				showStatus(
+					"error",
+					"Network error. Please check your connection and try again.",
+					true,
+				);
+			} finally {
+				setLoading(false);
+			}
+		});
+	}
+</script>
+
+<style>
+	.contact-form {
+		--contact-error: light-dark(#b42318, #f97066);
+		--contact-error-bg: light-dark(#fef3f2, #2d1215);
+		--contact-success: light-dark(#067647, #75e0a7);
+		--contact-success-bg: light-dark(#ecfdf3, #0f2a1f);
+		position: relative;
+		display: grid;
+		gap: var(--spacing-5);
+		width: 100%;
+		padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+		border-radius: var(--radius-xl);
+		background: var(--color-surface);
+		box-shadow: var(--shadow-card);
+	}
+
+	.contact-form__header {
+		display: grid;
+		gap: var(--spacing-2);
+	}
+
+	.contact-form__title {
+		font-size: var(--font-size-2xl);
+		line-height: var(--leading-snug);
+		letter-spacing: var(--tracking-snug);
+	}
+
+	.contact-form__intro {
+		color: var(--color-text-secondary);
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-normal);
+	}
+
+	.contact-form__grid {
+		display: grid;
+		gap: var(--spacing-5);
+	}
+
+	.contact-form__row {
+		display: grid;
+		gap: var(--spacing-5);
+	}
+
+	.contact-form__field {
+		display: grid;
+		gap: 0.45rem;
+		min-width: 0;
+	}
+
+	.contact-form__label {
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		font-weight: 500;
+		letter-spacing: var(--tracking-wide);
+		text-transform: uppercase;
+		color: var(--color-text-secondary);
+	}
+
+	.contact-form__required {
+		color: var(--contact-error);
+	}
+
+	.contact-form__control {
+		width: 100%;
+		min-width: 0;
+		min-height: 2.75rem;
+		padding: 0.7rem 0.85rem;
+		border: 1px solid var(--color-border-strong);
+		border-radius: var(--radius);
+		background: var(--color-bg);
+		color: var(--color-text);
+		font: inherit;
+		font-size: var(--font-size-base);
+		line-height: 1.5;
+		transition:
+			border-color var(--transition-fast),
+			box-shadow var(--transition-fast);
+	}
+
+	.contact-form__control:hover {
+		border-color: var(--color-text-secondary);
+	}
+
+	.contact-form__control:focus-visible {
+		outline: none;
+		border-color: var(--color-brand);
+		box-shadow: 0 0 0 3px var(--color-brand-ring);
+	}
+
+	.contact-form__control[aria-invalid="true"] {
+		border-color: var(--contact-error);
+	}
+
+	.contact-form__control[aria-invalid="true"]:focus-visible {
+		box-shadow: 0 0 0 3px color-mix(in srgb, var(--contact-error) 20%, transparent);
+	}
+
+	.contact-form__message {
+		min-height: 10rem;
+		resize: vertical;
+	}
+
+	.contact-form__hint {
+		color: var(--color-muted);
+		font-size: var(--font-size-xs);
+		line-height: var(--leading-normal);
+	}
+
+	.contact-form__meta {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--spacing-4);
+		flex-wrap: wrap;
+	}
+
+	.contact-form__counter {
+		margin-left: auto;
+		font-family: var(--font-mono);
+		font-size: var(--font-size-xs);
+		font-variant-numeric: tabular-nums;
+		color: var(--color-muted);
+		white-space: nowrap;
+	}
+
+	.contact-form__error {
+		min-height: 1.1rem;
+		font-size: var(--font-size-xs);
+		line-height: 1.4;
+		color: var(--contact-error);
+	}
+
+	.contact-form__error:empty {
+		display: none;
+	}
+
+	.contact-form__hp {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip: rect(0 0 0 0);
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+
+	.contact-form__status {
+		padding: var(--spacing-3) var(--spacing-4);
+		border-radius: var(--radius);
+		font-size: var(--font-size-sm);
+		line-height: var(--leading-normal);
+	}
+
+	.contact-form__status[hidden] {
+		display: none;
+	}
+
+	.contact-form__status[data-state="loading"] {
+		background: var(--color-fill);
+		color: var(--color-text-secondary);
+	}
+
+	.contact-form__status[data-state="success"] {
+		background: var(--contact-success-bg);
+		color: var(--contact-success);
+	}
+
+	.contact-form__status[data-state="error"] {
+		background: var(--contact-error-bg);
+		color: var(--contact-error);
+	}
+
+	.contact-form__actions {
+		display: flex;
+		align-items: center;
+		justify-content: flex-start;
+	}
+
+	.contact-form__submit {
+		min-width: 9.5rem;
+	}
+
+	.contact-form__submit:disabled {
+		cursor: wait;
+		opacity: 0.7;
+	}
+
+	@media (min-width: 640px) {
+		.contact-form__row {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			gap: var(--spacing-4);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.contact-form__control {
+			transition: none;
+		}
+	}
+</style>

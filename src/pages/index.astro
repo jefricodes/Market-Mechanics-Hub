@@ -61,7 +61,11 @@ const gridPostsWithTags = gridPosts.map((post) => ({
 }));
 ---
 
-<Base title={siteTitle} description={siteTagline}>
+<Base
+	title={siteTitle}
+	description={siteTagline}
+	breadcrumbs={[{ name: "Home", url: "/" }]}
+>
 	<header class="band intro">
 		<div class="frame home-intro">
 			<div>

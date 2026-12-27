@@ -1,0 +1,291 @@
+---
+import {
+	getEmDashCollection,
+	getMenuWithCacheHint,
+	getTaxonomyTermsWithCacheHint,
+	getWidgetAreaWithCacheHint,
+	type Menu,
+	type TaxonomyTerm,
+	type Widget,
+} from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import { formatDate } from "../utils/locale";
+
+const { data: area, cacheHint } = await getWidgetAreaWithCacheHint("sidebar");
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const widgets = area?.widgets ?? [];
+const componentIds = new Set(
+	widgets
+		.filter((widget) => widget.type === "component")
+		.map((widget) => widget.componentId),
+);
+const hasCategories = componentIds.has("core:categories");
+const hasTags = componentIds.has("core:tags");
+const hasPosts =
+	componentIds.has("core:recent-posts") || componentIds.has("core:archives");
+
+const [categoriesResult, tagsResult, postsResult] = await Promise.all([
+	hasCategories
+		? getTaxonomyTermsWithCacheHint("category", { includeCounts: true })
+		: Promise.resolve(null),
+	hasTags
+		? getTaxonomyTermsWithCacheHint("tag", { includeCounts: true })
+		: Promise.resolve(null),
+	hasPosts
+		? getEmDashCollection("posts", {
+				orderBy: { published_at: "desc" },
+				limit: 200,
+			})
+		: Promise.resolve(null),
+]);
+if (Astro.cache?.enabled) {
+	if (categoriesResult) Astro.cache.set(categoriesResult.cacheHint);
+	if (tagsResult) Astro.cache.set(tagsResult.cacheHint);
+	if (postsResult) Astro.cache.set(postsResult.cacheHint);
+}
+
+/** Flatten terms, dropping any term with zero published posts. */
+function visibleTerms(terms: TaxonomyTerm[]): TaxonomyTerm[] {
+	const result: TaxonomyTerm[] = [];
+	for (const term of terms) {
+		if ((term.count ?? 0) > 0) result.push(term);
+		if (term.children?.length) result.push(...visibleTerms(term.children));
+	}
+	return result;
+}
+
+function numberProp(widget: Widget, key: string, fallback: number): number {
+	const value = widget.componentProps?.[key];
+	return typeof value === "number" && Number.isFinite(value) ? value : fallback;
+}
+
+function booleanProp(widget: Widget, key: string, fallback: boolean): boolean {
+	const value = widget.componentProps?.[key];
+	return typeof value === "boolean" ? value : fallback;
+}
+
+function stringProp(widget: Widget, key: string, fallback: string): string {
+	const value = widget.componentProps?.[key];
+	return typeof value === "string" ? value : fallback;
+}
+
+const categoryTerms = visibleTerms(categoriesResult?.data ?? []);
+const tagTerms = visibleTerms(tagsResult?.data ?? []);
+const posts = postsResult?.entries ?? [];
+
+const menuWidgets = widgets.filter(
+	(widget): widget is Widget & { menuName: string } =>
+		widget.type === "menu" && typeof widget.menuName === "string",
+);
+const menus = new Map<string, Menu | null>();
+for (const widget of menuWidgets) {
+	const result = await getMenuWithCacheHint(widget.menuName);
+	if (Astro.cache?.enabled) Astro.cache.set(result.cacheHint);
+	menus.set(widget.menuName, result.data);
+}
+
+interface ArchiveLink {
+	label: string;
+	count: number;
+	href: string;
+}
+
+function recentPostsFor(widget: Widget) {
+	return posts.slice(0, numberProp(widget, "count", 5));
+}
+
+function archivesFor(widget: Widget): ArchiveLink[] {
+	const type = stringProp(widget, "type", "monthly") === "yearly" ? "yearly" : "monthly";
+	const limit = numberProp(widget, "limit", 12);
+	const groups = new Map<string, { date: Date; count: number; href: string }>();
+	for (const post of posts) {
+		const publishedAt = post.data.publishedAt;
+		if (!publishedAt) continue;
+		const date = new Date(publishedAt);
+		if (Number.isNaN(date.getTime())) continue;
+		const year = date.getFullYear();
+		const month = date.getMonth() + 1;
+		const key =
+			type === "yearly" ? `${year}` : `${year}-${String(month).padStart(2, "0")}`;
+		const href =
+			type === "yearly"
+				? `/archives/${year}`
+				: `/archives/${year}/${month}`;
+		const existing = groups.get(key);
+		if (existing) existing.count++;
+		else groups.set(key, { date, count: 1, href });
+	}
+	return [...groups.values()].slice(0, limit).map(({ date, count, href }) => ({
+		label:
+			type === "yearly"
+				? `${date.getFullYear()}`
+				: date.toLocaleDateString("en-US", {
+						year: "numeric",
+						month: "long",
+					}),
+		count,
+		href,
+	}));
+}
+---
+
+{
+	area && widgets.length > 0 && (
+		<div class="widget-area" data-widget-area="sidebar">
+			{widgets.map((widget) => (
+				<div
+					class="widget"
+					data-widget-id={widget.id}
+					data-widget-type={widget.type}
+				>
+					{widget.title && <h3 class="widget__title">{widget.title}</h3>}
+					<div class="widget__content">
+						{widget.type === "content" && widget.content && (
+							<PortableText value={widget.content} />
+						)}
+
+						{widget.type === "menu" && menus.get(widget.menuName ?? "") && (
+							<nav class="widget__menu">
+								<ul>
+									{menus.get(widget.menuName ?? "")?.items.map((item) => (
+										<li>
+											<a href={item.url} title={item.titleAttr || undefined}>
+												{item.label}
+											</a>
+										</li>
+									))}
+								</ul>
+							</nav>
+						)}
+
+						{widget.type === "component" &&
+							widget.componentId === "core:search" && (
+								<form method="get" action="/search" class="widget-search">
+									<input
+										type="search"
+										name="q"
+										placeholder={stringProp(widget, "placeholder", "Search...")}
+										aria-label="Search"
+										class="widget-search__input"
+									/>
+									<button type="submit" class="widget-search__button">
+										Search
+									</button>
+								</form>
+							)}
+
+						{widget.type === "component" &&
+							widget.componentId === "core:categories" && (
+								<ul class="widget-categories">
+									{categoryTerms.length > 0 ? (
+										categoryTerms.map((term) => (
+											<li>
+												<a
+													href={`/category/${term.slug}`}
+													class="widget-categories__link"
+												>
+													{term.label}
+												</a>
+												{booleanProp(widget, "showCount", true) &&
+													term.count !== undefined && (
+														<span class="widget-categories__count">
+															({term.count})
+														</span>
+													)}
+											</li>
+										))
+									) : (
+										<li class="widget-categories__empty">No categories yet</li>
+									)}
+								</ul>
+							)}
+
+						{widget.type === "component" && widget.componentId === "core:tags" && (
+							<div class="widget-tags">
+								{tagTerms.length > 0 ? (
+									<ul class="widget-tags__cloud">
+										{tagTerms
+											.slice(0, numberProp(widget, "limit", 20))
+											.map((term) => (
+												<li>
+													<a
+														href={`/tag/${term.slug}`}
+														class="widget-tags__link"
+													>
+														{term.label}
+													</a>
+													{booleanProp(widget, "showCount", false) &&
+														term.count !== undefined && (
+															<span class="widget-tags__count">
+																({term.count})
+															</span>
+														)}
+												</li>
+											))}
+									</ul>
+								) : (
+									<p class="widget-tags__empty">No tags yet</p>
+								)}
+							</div>
+						)}
+
+						{widget.type === "component" &&
+							widget.componentId === "core:recent-posts" && (
+								<ul class="widget-recent-posts">
+									{recentPostsFor(widget).map((post) => {
+										const publishedAt = post.data.publishedAt;
+										return (
+											<li>
+												{booleanProp(widget, "showThumbnails", false) &&
+													post.data.featured_image && (
+														<Image
+															image={post.data.featured_image}
+															alt=""
+															width={40}
+															height={40}
+															class="widget-recent-posts__thumbnail"
+														/>
+													)}
+												<a
+													href={`/posts/${post.id}`}
+													class="widget-recent-posts__link"
+												>
+													{post.data.title}
+												</a>
+												{booleanProp(widget, "showDate", true) &&
+													publishedAt && (
+														<time
+															datetime={publishedAt.toISOString()}
+															class="widget-recent-posts__date"
+														>
+															{formatDate(publishedAt, "short")}
+														</time>
+													)}
+											</li>
+										);
+									})}
+								</ul>
+							)}
+
+						{widget.type === "component" &&
+							widget.componentId === "core:archives" && (
+								<ul class="widget-archives">
+									{archivesFor(widget).map((archive) => (
+										<li>
+											<a href={archive.href} class="widget-archives__link">
+												{archive.label}
+											</a>
+											<span class="widget-archives__count">
+												({archive.count})
+											</span>
+										</li>
+									))}
+								</ul>
+							)}
+					</div>
+				</div>
+			))}
+		</div>
+	)
+}

@@ -1,0 +1,112 @@
+---
+import {
+	getEmDashEntry,
+	getSeoMeta,
+	getSiteSettings,
+	type PortableTextBlock,
+} from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import ContactForm from "../components/ContactForm.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { getSiteUrl, normalizePathname } from "../utils/site-url";
+import "../styles/prose.css";
+import "../styles/page.css";
+
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", "contact");
+if (error) throw error;
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const siteUrl = getSiteUrl(Astro.url);
+const seo = page
+	? getSeoMeta(page, {
+			siteTitle,
+			siteUrl: siteUrl.origin,
+			path: normalizePathname(Astro.url.pathname),
+			defaultDescription:
+				"Contact the Market Mechanics Hub editorial desk with factual corrections, article suggestions, or general inquiries.",
+		})
+	: null;
+
+const pageTitle = page?.data.title ?? "Contact";
+const description =
+	seo?.description ??
+	"Contact the Market Mechanics Hub editorial desk with factual corrections, article suggestions, or general inquiries.";
+
+const blocks: PortableTextBlock[] = page?.data.content ?? [];
+const firstSectionIndex = blocks.findIndex(
+	(block) =>
+		block._type === "block" && "style" in block && block.style === "h2",
+);
+const introBlocks =
+	firstSectionIndex >= 0 ? blocks.slice(0, firstSectionIndex) : blocks;
+const guidanceBlocks =
+	firstSectionIndex >= 0 ? blocks.slice(firstSectionIndex) : [];
+
+const editTitle = { ...(page?.edit.title ?? {}) };
+const editContent = { ...(page?.edit.content ?? {}) };
+const breadcrumbs = [
+	{ name: "Home", url: "/" },
+	{ name: pageTitle, url: seo?.canonical ?? `${siteUrl.origin}/contact` },
+];
+---
+
+<Base
+	title={seo?.title ?? pageTitle}
+	pageTitle={seo?.ogTitle ?? pageTitle}
+	description={description}
+	image={seo?.ogImage}
+	canonical={seo?.canonical ?? `${siteUrl.origin}/contact`}
+	robots={seo?.robots}
+	content={page ? { collection: "pages", id: page.data.id, slug: "contact" } : undefined}
+	breadcrumbs={breadcrumbs}
+>
+	<article class="band page contact-page">
+		<div class="frame page__layout">
+			<header class="page__header">
+				<h1 class="page__title" {...editTitle}>{pageTitle}</h1>
+			</header>
+
+			<div class="page__content">
+				{
+					page?.data.featured_image && (
+						<div class="page-hero__media" {...page.edit.featured_image}>
+							<Image
+								image={page.data.featured_image}
+								sizes="(min-width: 1264px) 1136px, 92vw"
+								priority
+							/>
+						</div>
+					)
+				}
+
+				{
+					introBlocks.length > 0 ? (
+						<div class="prose page__body" {...editContent}>
+							<PortableText value={introBlocks} />
+						</div>
+					) : (
+						<div class="prose page__body">
+							<p>
+								Have a factual correction, a topic suggestion, or a general
+								question about market mechanics? Send a note to the editorial
+								desk using the form below.
+							</p>
+						</div>
+					)
+				}
+
+				<ContactForm />
+
+				{
+					guidanceBlocks.length > 0 && (
+						<div class="prose page__body">
+							<PortableText value={guidanceBlocks} />
+						</div>
+					)
+				}
+			</div>
+		</div>
+	</article>
+</Base>
