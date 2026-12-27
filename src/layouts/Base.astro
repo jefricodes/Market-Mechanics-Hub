@@ -6,19 +6,32 @@ import {
 	EmDashBodyStart,
 	EmDashBodyEnd,
 } from "emdash/ui";
-import { createPublicPageContext } from "emdash/page";
+import { createPublicPageContext, safeJsonLdSerialize } from "emdash/page";
 import LiveSearch from "emdash/ui/search";
 import { Font } from "astro:assets";
 import { getSiteLocale } from "../utils/locale";
 import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import {
+	absoluteSiteUrl,
+	buildCanonicalUrl,
+	getRobotsDirective,
+	getSiteUrl,
+	normalizePathname,
+} from "../utils/site-url";
 import "../styles/tokens.css";
 import "../styles/theme.css";
+
+interface BreadcrumbProp {
+	name: string;
+	url?: string;
+}
 
 interface Props {
 	title: string;
 	pageTitle?: string | null;
 	description?: string | null;
 	image?: string | null;
+	/** Pass `null` to omit the canonical link (e.g. 404 pages). */
 	canonical?: string | null;
 	robots?: string | null;
 	type?: "website" | "article";
@@ -27,6 +40,7 @@ interface Props {
 	author?: string | null;
 	/** Pass content reference for plugin page contributions on content pages */
 	content?: { collection: string; id: string; slug?: string | null };
+	breadcrumbs?: BreadcrumbProp[];
 }
 
 const {
@@ -41,6 +55,7 @@ const {
 	modifiedTime,
 	author,
 	content,
+	breadcrumbs,
 } = Astro.props;
 const [settingsResult, menuResult] = await Promise.all([
 	getSiteSettingsWithCacheHint(),
@@ -63,6 +78,74 @@ const fullTitle = titleIncludesSiteName ? title : `${title} — ${siteTitle}`;
 const menu = menuResult.data;
 const menuItems = menu?.items ?? [];
 
+// Public origin comes from SITE_URL, falling back to the request origin.
+const siteUrl = getSiteUrl(Astro.url);
+const canonicalHref =
+	canonical === null ? null : (canonical ?? buildCanonicalUrl(Astro.url));
+
+// Staging hosts (*.workers.dev, localhost) and the admin staging switch
+// always emit noindex, nofollow; a live custom domain emits index, follow.
+const environmentRobots = getRobotsDirective(
+	Astro.url,
+	Boolean(settingsResult.data.staging),
+);
+const robotsDirective =
+	environmentRobots === "noindex, nofollow"
+		? environmentRobots
+		: (robots ?? environmentRobots);
+
+function defaultBreadcrumbs(pathname: string): BreadcrumbProp[] {
+	const path = normalizePathname(pathname);
+	if (path === "/") return [{ name: "Home", url: "/" }];
+	const labels: Record<string, string> = {
+		posts: "Posts",
+		search: "Search",
+		authors: "Authors",
+		category: "Category",
+		tag: "Tag",
+		page: "Page",
+	};
+	const items: BreadcrumbProp[] = [{ name: "Home", url: "/" }];
+	let current = "";
+	for (const segment of path.split("/").filter(Boolean)) {
+		current += `/${segment}`;
+		let decoded = segment;
+		try {
+			decoded = decodeURIComponent(segment);
+		} catch {
+			// Keep the raw segment when it is not percent-encoded.
+		}
+		items.push({
+			name: labels[decoded] ?? decoded.replace(/-/g, " "),
+			url: current,
+		});
+	}
+	return items;
+}
+
+const rawBreadcrumbs = breadcrumbs ?? defaultBreadcrumbs(Astro.url.pathname);
+const fallbackCanonical = canonicalHref ?? buildCanonicalUrl(Astro.url);
+const resolvedBreadcrumbs = rawBreadcrumbs.map((item, index) => ({
+	name: item.name,
+	url:
+		index === rawBreadcrumbs.length - 1 && !item.url
+			? fallbackCanonical
+			: absoluteSiteUrl(Astro.url, item.url ?? "/"),
+}));
+const breadcrumbJsonLd =
+	resolvedBreadcrumbs.length > 1
+		? {
+				"@context": "https://schema.org",
+				"@type": "BreadcrumbList",
+				itemListElement: resolvedBreadcrumbs.map((item, index) => ({
+					"@type": "ListItem",
+					position: index + 1,
+					name: item.name,
+					item: item.url,
+				})),
+			}
+		: null;
+
 // Build public page context for plugin contributions
 // SEO data is passed here and rendered securely by EmDashHead
 const pageCtx = createPublicPageContext({
@@ -72,12 +155,14 @@ const pageCtx = createPublicPageContext({
 	title: fullTitle,
 	pageTitle: pageTitle ?? title,
 	description,
-	canonical,
+	canonical: canonicalHref,
 	image,
 	content,
-	seo: { ogImage: image, robots },
+	seo: { ogImage: image, robots: robotsDirective },
 	articleMeta: { publishedTime, modifiedTime, author },
 	siteName: siteTitle,
+	siteUrl: siteUrl.origin,
+	breadcrumbs: resolvedBreadcrumbs,
 });
 
 // Check if user is logged in (for showing admin link)
@@ -117,6 +202,14 @@ const year = new Date().getFullYear();
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		{
+			breadcrumbJsonLd && (
+				<script
+					type="application/ld+json"
+					set:html={safeJsonLdSerialize(breadcrumbJsonLd)}
+				/>
+			)
+		}
 		<link
 			rel="alternate"
 			type="application/rss+xml"
@@ -333,6 +426,15 @@ const year = new Date().getFullYear();
 						</li>
 					</ul>
 				</div>
+				<nav class="site-footer__col" aria-labelledby="footer-legal">
+					<h2 id="footer-legal" class="eyebrow">Legal &amp; Contact</h2>
+					<ul class="site-footer__links">
+						<li><a href="/editorial-policy">Editorial Policy</a></li>
+						<li><a href="/privacy-policy">Privacy Policy</a></li>
+						<li><a href="/disclaimer">Disclaimer</a></li>
+						<li><a href="/contact">Contact</a></li>
+					</ul>
+				</nav>
 				<div class="site-footer__col site-footer__widgets">
 					<WidgetArea name="footer" />
 				</div>
@@ -1288,7 +1390,7 @@ const year = new Date().getFullYear();
 			/* Footer */
 			.site-footer__grid {
 				display: grid;
-				grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+				grid-template-columns: minmax(0, 2fr) repeat(4, minmax(0, 1fr));
 				gap: var(--spacing-10);
 				padding-block: var(--spacing-16) var(--spacing-12);
 			}
@@ -1472,6 +1574,12 @@ const year = new Date().getFullYear();
 					grid-template-columns: minmax(0, 1fr);
 				}
 
+				.brand__name {
+					max-width: 11rem;
+				}
+			}
+
+			@media (max-width: 360px) {
 				.brand__name {
 					max-width: 9rem;
 				}

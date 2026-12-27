@@ -16,6 +16,7 @@ const termsResult = await getTaxonomyTermsWithCacheHint("tag", {
 const term = slug ? termsResult.data.find((item) => item.slug === slug) : null;
 
 if (!term) {
+	Astro.response.status = 404;
 	return Astro.rewrite("/404");
 }
 
@@ -36,6 +37,12 @@ if (Astro.cache?.enabled) {
 	Astro.cache.set(cacheHint);
 }
 
+// Empty archives are 404s, not indexable thin pages.
+if (posts.length === 0) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
 // Single batched query for tags on every post tagged with this term,
 // rather than calling getEntryTerms() per post.
 const tagsByEntry = await getTermsForEntries(
@@ -54,6 +61,11 @@ const filteredPosts = posts.map((post) => ({
 <Base
 	title={`Posts tagged "${term.label}"`}
 	description={`All posts tagged with ${term.label}`}
+	breadcrumbs={[
+		{ name: "Home", url: "/" },
+		{ name: "Posts", url: "/posts" },
+		{ name: term.label },
+	]}
 >
 	<header class="band intro">
 		<div class="frame archive-intro">
@@ -84,44 +96,19 @@ const filteredPosts = posts.map((post) => ({
 
 	<section class="band section">
 		<div class="frame">
-			{
-				filteredPosts.length > 0 ? (
-					<>
-						<div class="post-grid">
-							{filteredPosts.map(({ post, tags }) => (
-								<PostCard
-									post={post}
-									tags={tags.map((t) => ({ slug: t.slug, label: t.label }))}
-								/>
-							))}
-						</div>
-						<Pagination
-							basePath={`/tag/${term.slug}`}
-							cursor={cursor}
-							nextCursor={nextCursor}
-						/>
-					</>
-				) : (
-					<div class="empty-state">
-						<h2 class="empty-state__title">
-							{cursor ? "No more posts" : "Nothing here yet"}
-						</h2>
-						<p class="empty-state__text">
-							{cursor
-								? "This page is past the last post."
-								: `No posts have been tagged ${term.label} so far.`}
-						</p>
-						<div class="empty-state__actions">
-							<a
-								href={cursor ? `/tag/${term.slug}` : "/posts"}
-								class="btn btn--ghost"
-							>
-								{cursor ? "Back to the first page" : "Browse all posts"}
-							</a>
-						</div>
-					</div>
-				)
-			}
+			<div class="post-grid">
+				{filteredPosts.map(({ post, tags }) => (
+					<PostCard
+						post={post}
+						tags={tags.map((t) => ({ slug: t.slug, label: t.label }))}
+					/>
+				))}
+			</div>
+			<Pagination
+				basePath={`/tag/${term.slug}`}
+				cursor={cursor}
+				nextCursor={nextCursor}
+			/>
 		</div>
 	</section>
 </Base>

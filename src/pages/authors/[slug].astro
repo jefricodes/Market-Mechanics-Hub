@@ -1,0 +1,199 @@
+---
+import {
+	getBylineBySlug,
+	getEmDashCollection,
+	getTermsForEntries,
+	decodeSlug,
+} from "emdash";
+import Base from "../../layouts/Base.astro";
+import PostCard from "../../components/PostCard.astro";
+
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const byline = await getBylineBySlug(slug);
+if (!byline) {
+	Astro.response.status = 404;
+	return Astro.rewrite("/404");
+}
+
+const role =
+	typeof byline.customFields?.role === "string"
+		? byline.customFields.role
+		: null;
+const bio = byline.bio;
+const bylineKey = byline.translationGroup ?? byline.id;
+
+const { entries: posts, cacheHint } = await getEmDashCollection("posts", {
+	where: { byline: bylineKey },
+	orderBy: { published_at: "desc" },
+	limit: 50,
+});
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+const tagsByEntry = await getTermsForEntries(
+	"posts",
+	posts.map((post) => post.data.id),
+	"tag",
+);
+const postsWithTags = posts.map((post) => ({
+	post,
+	tags: (tagsByEntry.get(post.data.id) ?? []).map((tag) => ({
+		slug: tag.slug,
+		label: tag.label,
+	})),
+}));
+
+const initials = byline.displayName
+	.split(/\s+/)
+	.filter(Boolean)
+	.slice(0, 2)
+	.map((word) => [...word][0]?.toUpperCase() ?? "")
+	.join("");
+const avatarSrc = byline.avatarStorageKey
+	? (Astro.locals.emdash?.getPublicMediaUrl?.(byline.avatarStorageKey) ??
+		`/_emdash/api/media/file/${byline.avatarStorageKey.split("/").map(encodeURIComponent).join("/")}`)
+	: null;
+const description =
+	bio ?? `Market mechanics explainers by ${byline.displayName}.`;
+---
+
+<Base
+	title={byline.displayName}
+	description={description}
+	breadcrumbs={[
+		{ name: "Home", url: "/" },
+		{ name: byline.displayName },
+	]}
+>
+	<header class="band intro author-intro">
+		<div class="frame author-intro__inner">
+			{
+				avatarSrc ? (
+					<img
+						src={avatarSrc}
+						alt=""
+						class="author-intro__avatar"
+						loading="eager"
+						decoding="async"
+					/>
+				) : (
+					<span class="author-intro__avatar author-intro__avatar--initials" aria-hidden="true">
+						{initials}
+					</span>
+				)
+			}
+			<div class="author-intro__body">
+				<p class="eyebrow">Author</p>
+				<h1 class="intro__title">{byline.displayName}</h1>
+				{role && <p class="author-intro__role">{role}</p>}
+				{
+					bio && (
+						<p class="intro__lead author-intro__bio">{bio}</p>
+					)
+				}
+				<p class="author-intro__count">
+					{posts.length} {posts.length === 1 ? "article" : "articles"}
+				</p>
+			</div>
+		</div>
+	</header>
+
+	<section class="band section" aria-labelledby="author-posts">
+		<div class="frame">
+			<div class="section-head">
+				<h2 id="author-posts" class="section-head__title">
+					Articles by {byline.displayName}
+				</h2>
+			</div>
+			{
+				postsWithTags.length > 0 ? (
+					<div class="post-grid">
+						{postsWithTags.map(({ post, tags }) => (
+							<PostCard
+								post={post}
+								tags={tags}
+								variant="card"
+								headingLevel={3}
+							/>
+						))}
+					</div>
+				) : (
+					<div class="empty-state">
+						<h2 class="empty-state__title">No articles yet</h2>
+						<p class="empty-state__text">
+							Published articles by {byline.displayName} will appear here.
+						</p>
+					</div>
+				)
+			}
+		</div>
+	</section>
+</Base>
+
+<style>
+	.author-intro {
+		padding-block: clamp(2.5rem, 1.75rem + 3vw, 4.5rem)
+			clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+	}
+
+	.author-intro__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		gap: var(--spacing-6);
+		max-width: var(--wide-width);
+	}
+
+	.author-intro__avatar {
+		flex: 0 0 auto;
+		width: clamp(4.5rem, 2.75rem + 4vw, 7rem);
+		height: clamp(4.5rem, 2.75rem + 4vw, 7rem);
+		border-radius: var(--radius-full);
+		object-fit: cover;
+		background: var(--color-fill);
+		outline: 1px solid var(--color-media-outline);
+		outline-offset: -1px;
+	}
+
+	.author-intro__avatar--initials {
+		display: grid;
+		place-items: center;
+		font-family: var(--font-mono);
+		font-size: clamp(1.25rem, 0.85rem + 1.2vw, 2rem);
+		font-weight: 600;
+		letter-spacing: var(--tracking-tight);
+		color: var(--color-text-secondary);
+	}
+
+	.author-intro__body {
+		flex: 1 1 18rem;
+		min-width: 0;
+		max-width: 70ch;
+	}
+
+	.author-intro__role {
+		margin-top: var(--spacing-2);
+		font-family: var(--font-mono);
+		font-size: var(--font-size-label);
+		font-weight: 500;
+		letter-spacing: var(--tracking-wider);
+		text-transform: uppercase;
+		color: var(--color-muted);
+	}
+
+	.author-intro__bio {
+		margin-top: var(--spacing-5);
+		max-width: 60ch;
+	}
+
+	.author-intro__count {
+		margin-top: var(--spacing-4);
+		font-size: var(--font-size-sm);
+		color: var(--color-muted);
+	}
+</style>

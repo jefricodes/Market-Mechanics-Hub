@@ -4,10 +4,29 @@ import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 import { Features } from "lightningcss";
+import { loadEnv } from "vite";
+
+// Single public origin configuration shared with runtime helpers, canonical
+// URLs, sitemap, robots.txt, RSS and EmDash's structured data. Set SITE_URL
+// in `.env` (or the build environment) to move to a custom domain.
+function resolveSiteUrl() {
+	const raw = process.env.SITE_URL || loadEnv("production", process.cwd(), "").SITE_URL;
+	if (!raw) return undefined;
+	try {
+		const parsed = new URL(raw);
+		if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return undefined;
+		return parsed.origin;
+	} catch {
+		return undefined;
+	}
+}
+
+const siteUrl = resolveSiteUrl();
 
 export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
+	...(siteUrl ? { site: siteUrl } : {}),
 	image: {
 		layout: "constrained",
 		responsiveStyles: true,
@@ -28,6 +47,7 @@ export default defineConfig({
 		emdash({
 			database: d1({ binding: "DB", session: "auto", coalesce: true }),
 			storage: r2({ binding: "MEDIA" }),
+			...(siteUrl ? { siteUrl } : {}),
 		}),
 	],
 	fonts: [

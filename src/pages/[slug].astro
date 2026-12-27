@@ -1,0 +1,75 @@
+---
+import {
+	getEmDashEntry,
+	getSeoMeta,
+	decodeSlug,
+	getSiteSettings,
+} from "emdash";
+import { Image, PortableText } from "emdash/ui";
+import Base from "../layouts/Base.astro";
+import { resolveBlogSiteIdentity } from "../utils/site-identity";
+import { getSiteUrl, normalizePathname } from "../utils/site-url";
+import "../styles/prose.css";
+import "../styles/page.css";
+
+const slug = decodeSlug(Astro.params.slug);
+
+if (!slug) {
+	return Astro.rewrite("/404");
+}
+
+const { entry: page, error, cacheHint } = await getEmDashEntry("pages", slug);
+if (error) throw error;
+
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
+if (!page) {
+	return Astro.rewrite("/404");
+}
+const { siteTitle } = resolveBlogSiteIdentity(await getSiteSettings());
+const siteUrl = getSiteUrl(Astro.url);
+const seo = getSeoMeta(page, {
+	siteTitle,
+	siteUrl: siteUrl.origin,
+	path: normalizePathname(Astro.url.pathname),
+});
+const breadcrumbs = [
+	{ name: "Home", url: "/" },
+	{ name: page.data.title, url: seo.canonical ?? `${siteUrl.origin}/${slug}` },
+];
+---
+
+<Base
+	title={seo.title}
+	pageTitle={seo.ogTitle}
+	description={seo.description}
+	canonical={seo.canonical}
+	robots={seo.robots}
+	content={{ collection: "pages", id: page.data.id, slug }}
+	breadcrumbs={breadcrumbs}
+>
+	<article class="band page">
+		<div class="frame page__layout">
+			<header class="page__header">
+				<h1 class="page__title" {...page.edit.title}>{page.data.title}</h1>
+			</header>
+
+			<div class="page__content">
+				{
+					page.data.featured_image && (
+						<div class="page-hero__media" {...page.edit.featured_image}>
+							<Image
+								image={page.data.featured_image}
+								sizes="(min-width: 1264px) 1136px, 92vw"
+								priority
+							/>
+						</div>
+					)
+				}
+				<div class="prose page__body" {...page.edit.content}>
+					<PortableText value={page.data.content} />
+				</div>
+			</div>
+		</div>
+	</article>
+</Base>
