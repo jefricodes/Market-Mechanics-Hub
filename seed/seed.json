@@ -281,31 +281,1676 @@
 				"slug": "about",
 				"status": "published",
 				"data": {
-					"title": "About",
+					"title": "About Market Mechanics Hub",
 					"content": [
 						{
 							"_type": "block",
+							"_key": "k1",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "A place for writing about software, design, and the occasional stray thought. No posting schedule, no newsletter funnel. Just things I wanted to write down.",
-									"_key": "k1"
+									"_key": "k0",
+									"text": "Market Mechanics Hub is an independent publication dedicated to explaining how modern financial markets actually function beneath the headlines. Most market coverage tells you what moved and offers a reason after the fact. We focus on the machinery that makes the move possible: the auctions, contracts, formulas, and hedging flows that connect a news event to a price on your screen.",
+									"marks": []
 								}
-							],
-							"_key": "k0"
+							]
 						},
 						{
 							"_type": "block",
+							"_key": "k3",
 							"style": "normal",
+							"markDefs": [],
 							"children": [
 								{
 									"_type": "span",
-									"text": "Built with Astro and EmDash. The source is open if you want to see how it works.",
-									"_key": "k3"
+									"_key": "k2",
+									"text": "The site is written for traders, students, and curious investors who want to understand market structure without needing a seat on an exchange. Every explainer starts with a concrete market process and builds outward, using real examples from the S&P 500, listed options, and rates markets.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4",
+									"text": "What we cover",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6",
+									"text": "Our work centers on three areas where market structure shapes price behavior:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ka",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8",
+									"text": "Index mechanics.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k9",
+									"text": " How the S&P 500 is maintained and rebalanced, why closing auctions concentrate liquidity at 4:00 PM Eastern, how triple witching changes volume, and what happens when circuit breakers halt trading. Index funds do not trade on opinions; they trade on rules and deadlines. Those rules create predictable flows.",
+									"marks": []
 								}
 							],
-							"_key": "k2"
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kd",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kb",
+									"text": "Options market structure.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kc",
+									"text": " How 0DTE contracts became a large share of SPX volume, how dealer gamma exposure can dampen or amplify intraday moves, how the VIX is calculated from live S&P 500 option prices, and how vertical spreads cap risk. Options are a map of positioning as much as a directional bet.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kg",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke",
+									"text": "Macro probability pricing.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kf",
+									"text": " How CME FedWatch converts 30-Day Fed Funds futures into implied odds of a 25 basis point rate move, why Treasury yields and rate expectations interact, and how traders read the timing around FOMC meetings. The goal is to show where the percentages come from and what they can—and cannot—tell you.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ki",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh",
+									"text": "How we write",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kk",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kj",
+									"text": "Our editorial approach is simple: explain complex institutional plumbing in plain, accessible English, backed by concrete market mechanics. We prefer a specific example—a 9:30 AM opening auction, a 3:50 PM market-on-close imbalance, a VIX 30-day strip, or a FedWatch probability derived from a futures price—to a vague generalization.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "km",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl",
+									"text": "We do not publish hype, price predictions, or trading signals. Nothing on the site is financial advice, and we do not know where any market is going next. When a topic involves a model or rule, we show the inputs and the arithmetic so you can check the reasoning yourself. If we get a mechanic wrong, we correct it and note the change.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ko",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kn",
+									"text": "Feedback and topic suggestions",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kq",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp",
+									"text": "We welcome feedback from readers, including corrections, questions, and suggestions for topics that deserve a clearer explanation. If there is a piece of market structure you have always wanted unpacked—an auction rule, an options flow, a rates contract—send it our way.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ks",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kr",
+									"text": "All articles on Market Mechanics Hub are strictly for educational and informational purposes. They are not investment, legal, or tax advice, and they are not a recommendation to buy or sell any security. Markets involve risk; do your research and consult a licensed professional before making financial decisions.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "contact",
+				"slug": "contact",
+				"status": "published",
+				"data": {
+					"title": "Contact",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k0",
+									"text": "Have a factual correction, a topic suggestion, or a general question about market mechanics? Send a note to the editorial desk using the form below. We read every message, though we cannot respond to every inquiry individually.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2",
+									"text": "Correction requests",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4",
+									"text": "If you are reporting a factual error, choose Factual Correction as the topic and include:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kg",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kf",
+									"text": "The full URL of the page you are referencing.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ki",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kh",
+									"text": "The exact sentence, table, or number you believe is wrong.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kk",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kj",
+									"text": "What you believe is correct, with a link or citation to the primary source whenever possible—for example, an exchange contract specification, exchange rule, SEC or FINRA filing, or IRS guidance.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "km",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl",
+									"text": "We review corrections against the underlying source. Confirmed material corrections are updated promptly and noted in the article. We aim to acknowledge correction requests within 2 business days.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ko",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kn",
+									"text": "Questions and topic suggestions",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ku",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp",
+									"text": "For general questions or topic ideas, choose General Inquiry or Article Suggestion and explain which market, contract, or rule you want unpacked. We cannot give personalized investment, trading, legal, or tax advice and cannot tell you what to trade.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kw",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kv",
+									"text": "Please do not send account numbers, passwords, brokerage credentials, or confidential personal financial information through this form.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ky",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kx",
+									"text": "Response window",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k12",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kz",
+									"text": "We are a small editorial desk. We aim to respond to editorial messages within 3–5 business days. Correction requests are prioritized. Messages sent on weekends or U.S. holidays are handled on the next business days. If you have not heard back after 5 business days, send a follow-up through the form and reference your original message.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1v",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k14",
+									"href": "/privacy-policy"
+								},
+								{
+									"_type": "link",
+									"_key": "k17",
+									"href": "/disclaimer"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k13",
+									"text": "Nothing you send is treated as confidential; see our ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k15",
+									"text": "Privacy Policy",
+									"marks": [
+										"k14"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k16",
+									"text": " for how we handle correspondence. For the limits of what we publish, see our ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k18",
+									"text": "Editorial & Financial Disclaimer",
+									"marks": [
+										"k17"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k19",
+									"text": ".",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "disclaimer",
+				"slug": "disclaimer",
+				"status": "published",
+				"data": {
+					"title": "Editorial & Financial Disclaimer",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k0",
+									"text": "Market Mechanics Hub is an independent publication about how financial markets work. This page explains the limits of what we publish and what you should do before acting on anything you read here.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2",
+									"text": "Educational and informational purpose only",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4",
+									"text": "Everything published on Market Mechanics Hub—articles, worked examples, probability breakdowns, explanations of market structure, and any tools or commentary—is provided strictly for educational and informational purposes. Nothing on this site constitutes financial, investment, trading, legal, or tax advice, and nothing here should be treated as a personalized recommendation for your circumstances.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6",
+									"text": "No investment advice or fiduciary duty",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k9",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8",
+									"text": "Market Mechanics Hub is not a registered investment adviser, broker-dealer, commodity trading advisor, futures commission merchant, or tax professional. We do not manage money, execute trades for clients, or provide personalized financial planning. Reading this site does not create an adviser-client, fiduciary, or professional relationship.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kb",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ka",
+									"text": "No solicitation or recommendations",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kd",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kc",
+									"text": "When we mention specific instruments—such as S&P 500 index options, SPY options, 0DTE contracts, VIX options, VIX futures, VX Options, E-mini S&P 500 futures, or CME Fed Funds futures—we do so only to illustrate how market mechanics work. A mention is not a recommendation, solicitation, or offer to buy, sell, or hold any security, option, future, or other derivative.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kf",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke",
+									"text": "We do not publish trade alerts, entry or exit signals, price targets, or managed portfolios. Numerical examples use assumed prices, strikes, premiums, and tax rates. They are illustrative only and may not reflect current market prices or your actual tax position.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kh",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kg",
+									"text": "Risk of options and derivatives",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kj",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ki",
+									"text": "Trading equities, options, futures, and options on futures involves substantial risk of loss and is not suitable for every investor. Options can lose their entire value, sometimes quickly. Some strategies—including short options, futures, margin positions, and certain spreads—can lose more than the amount originally paid or deposited, and margin calls can require additional funds on short notice.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kl",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kk",
+									"text": "Leverage, gaps between trading sessions, illiquidity, volatility shifts, early exercise or assignment, settlement mechanics, and exchange or clearing rules can all affect results. Past market behavior, historical volatility, hypothetical examples, and probability calculations do not guarantee future outcomes. Market models rest on assumptions that can fail under real conditions. Only risk capital you can afford to lose, and make your own independent decision before trading.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kn",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "km",
+									"text": "Tax and accounting information",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kp",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ko",
+									"text": "Tax treatment of options, futures, and other derivatives is complex and depends on your individual circumstances, holding period, strategy, elections, and other income. References on this site to Internal Revenue Code Section 1256, the 60/40 blended rate, straddle rules, IRS Form 6781, Publication 550, or any worked tax example are general summaries, not tax advice.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k10",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kr",
+									"href": "https://www.irs.gov/forms-pubs/about-form-6781"
+								},
+								{
+									"_type": "link",
+									"_key": "ku",
+									"href": "https://www.irs.gov/publications/p550"
+								},
+								{
+									"_type": "link",
+									"_key": "kx",
+									"href": "https://uscode.house.gov/us/usc/119-136/t26/s1256"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kq",
+									"text": "Section 1256 tax rules can interact with wash-sale rules, straddle rules, trader status, state taxes, and the net investment income tax. A simplified example such as a 60/40 blended-rate calculation is not a prediction of your actual tax liability. Consult a qualified CPA or tax adviser before acting on anything you read here. See the official ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ks",
+									"text": "IRS Form 6781 page",
+									"marks": [
+										"kr"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kt",
+									"text": ", ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kv",
+									"text": "IRS Publication 550",
+									"marks": [
+										"ku"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kw",
+									"text": ", and the ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "ky",
+									"text": "U.S. Code text of Section 1256",
+									"marks": [
+										"kx"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kz",
+									"text": " for authoritative guidance.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k12",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k11",
+									"text": "Data accuracy and external references",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k14",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k13",
+									"text": "We work to explain exchange rules, contract specifications, and market data accurately at the time of publication. Those details are not static: exchanges revise rules, contract terms are updated, and market conditions change. Before relying on any figure or specification, check the official documentation from the relevant exchange or regulator—for example, Cboe Global Markets for index options and VIX products, CME Group for futures contracts, or the SEC, FINRA, and IRS for regulatory and tax guidance.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k16",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k15",
+									"text": "Links to third-party websites are provided for reference. We do not control those sites and are not responsible for their content, accuracy, availability, or privacy practices. A link does not imply endorsement.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k18",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k17",
+									"text": "Limitation of liability",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1a",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k19",
+									"text": "The site is provided on an \"as is\" and \"as available\" basis. To the fullest extent permitted by law, Market Mechanics Hub is not liable for any direct, indirect, incidental, consequential, or other loss arising from your use of the site or reliance on its content. You are responsible for your own research and decisions.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1c",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1b",
+									"text": "Corrections",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1k",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1e",
+									"href": "/contact"
+								},
+								{
+									"_type": "link",
+									"_key": "k1h",
+									"href": "/editorial-policy"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1d",
+									"text": "If you find a factual error, send a correction through our ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k1f",
+									"text": "Contact page",
+									"marks": [
+										"k1e"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1g",
+									"text": " with the page URL, the passage, and the primary source that supports your correction. See our ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k1i",
+									"text": "Editorial Policy",
+									"marks": [
+										"k1h"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1j",
+									"text": " for how we handle corrections.",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "editorial-policy",
+				"slug": "editorial-policy",
+				"status": "published",
+				"data": {
+					"title": "Editorial Policy",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k0",
+									"text": "Market Mechanics Hub publishes plain-English explainers about how U.S. equity, options, and rates markets actually work. This policy explains what we read before we publish, how we check numerical examples, how we handle corrections, and how we stay independent.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k3",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2",
+									"text": "Primary sources first",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k5",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k4",
+									"text": "Our explanations start with primary documentation, not secondary summaries. When an article describes an exchange rule, contract specification, auction process, or tax treatment, we check the current official source. That includes:",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k7",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k6",
+									"text": "Cboe product specifications for SPX options, VIX options, VIX futures, and VX Options, along with the Cboe Volatility Index methodology and the CFE Rulebook.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "k9",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k8",
+									"text": "CME Group contract specifications for E-mini S&P 500 futures and other products we cover.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kb",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ka",
+									"text": "NYSE and Nasdaq opening and closing auction documentation, plus exchange and FINRA guidance on extended-hours trading and market-wide circuit breakers.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kd",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kc",
+									"text": "SEC and FINRA investor bulletins and rule filings, IRS Form 6781 and Publication 550, and the official text of Internal Revenue Code Section 1256.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kf",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ke",
+									"text": "When possible, we link to the specific specification, rule, or filing rather than a generic homepage so readers can check the underlying terms themselves. Markets and rules change. A linked document is a starting point for your own review, not a guarantee that its terms will remain in force.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kh",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kg",
+									"text": "Numerical examples and verification",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kj",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ki",
+									"text": "Worked examples are teaching tools. We show the inputs and the arithmetic so readers can reproduce the result. We check that the units, contract multipliers, decimal placement, and tax assumptions are internally consistent with the rule or contract being described.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kl",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kk",
+									"text": "Examples use illustrative prices, strikes, index levels, and assumptions. They are not live quotes, recommendations, or forecasts. When an example depends on a simplifying assumption—such as a normal distribution for an expected-move range or constant volatility for the VIX Rule of 16—we say so. Probability estimates derived from option prices or futures markets are market-implied expectations, not promises about what will happen next.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kn",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "km",
+									"text": "Corrections",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ks",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "kp",
+									"href": "/contact"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ko",
+									"text": "If you believe an article contains a factual error, send a correction through our ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "kq",
+									"text": "Contact page",
+									"marks": [
+										"kp"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kr",
+									"text": " with the article URL, the sentence or figure you are questioning, and the primary source that supports your correction. We review correction requests against the underlying documentation.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ku",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kt",
+									"text": "We aim to acknowledge correction requests within 2 business days and to resolve confirmed factual errors promptly. When a correction changes the substance of an article, we update the article and add a dated correction note explaining what changed. Minor typographical fixes that do not affect meaning may be made without a note. We do not quietly remove a valid criticism of our work.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kw",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kv",
+									"text": "Independence and editorial standards",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ky",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kx",
+									"text": "Market Mechanics Hub is editorially independent and reader-focused. We do not accept payment, free products, or other consideration in exchange for coverage, rankings, positive mentions, or recommendations. We do not publish paid stock or options promotions, sponsored trade alerts, or affiliate-driven trade ideas.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k10",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kz",
+									"text": "If the site ever uses affiliate or referral links, they will be disclosed clearly and will not influence editorial content. If advertising is ever introduced, it will be labeled and kept separate from editorial material. Advertisers will not receive advance review of articles or any right to approve content. We do not manage money, execute trades for readers, or operate a trading signal service.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k12",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k11",
+									"text": "Scope and limits",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k14",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k13",
+									"text": "We publish education, not personalized financial advice. Nothing on Market Mechanics Hub is investment, financial, trading, legal, or tax advice. Options, futures, and other derivatives involve substantial risk and are not suitable for every investor. Tax examples—including any discussion of Section 1256 or the 60/40 blended rate—are simplified illustrations; individual results depend on your circumstances and should be reviewed with a CPA or tax adviser.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1c",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k16",
+									"href": "/contact"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k15",
+									"text": "You can send corrections, questions, or topic suggestions through our ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k17",
+									"text": "Contact page",
+									"marks": [
+										"k16"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1b",
+									"text": ".",
+									"marks": []
+								}
+							]
+						}
+					]
+				}
+			},
+			{
+				"id": "privacy-policy",
+				"slug": "privacy-policy",
+				"status": "published",
+				"data": {
+					"title": "Privacy Policy",
+					"content": [
+						{
+							"_type": "block",
+							"_key": "k1",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k0",
+									"text": "This Privacy Policy explains what information is collected when you visit Market Mechanics Hub and how it is used. It is written in plain English for a read-only editorial site.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k4",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k2",
+									"text": "Effective date:",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k3",
+									"text": " December 25, 2026",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k6",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k5",
+									"text": "Market Mechanics Hub does not offer reader accounts, newsletters, or comments. Readers can send editorial messages through the contact form. The site is designed to publish explainers and help readers navigate them.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k8",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k7",
+									"text": "Information collected",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kb",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k9",
+									"text": "Server and security logs.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "ka",
+									"text": " Like most websites, our hosting and content-delivery infrastructure records standard technical information when your browser requests a page. This can include an IP address, browser type and user-agent string, requested URL, referring page, timestamp, and basic diagnostic data. We use these logs to operate the site, diagnose errors, secure the service, and prevent abuse.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "ke",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kc",
+									"text": "Basic analytics.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kd",
+									"text": " We may use privacy-respecting analytics to understand aggregate readership, such as page views, referring sites, general device type, and country-level location. Analytics data is used to see which explainers are useful and to improve the site. We do not use analytics to identify individual readers, and we do not sell analytics data.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kh",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kf",
+									"text": "Messages you choose to send.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kg",
+									"text": " If you submit the contact form, we receive the email address you provide, your name if you include it, and the content of your message and any attachments. We use that information to reply, handle corrections, and maintain appropriate editorial records.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "kk",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "ki",
+									"text": "Cookies and local storage.",
+									"marks": [
+										"strong"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "kj",
+									"text": " The site uses a small theme cookie to remember whether you chose the light or dark appearance. Editors who sign in to the administration area receive an authentication session cookie. Ordinary readers are not shown advertising cookies or cross-site tracking cookies. You can clear or block cookies in your browser; the site may then default to your system color scheme.",
+									"marks": []
+								}
+							],
+							"listItem": "bullet",
+							"level": 1
+						},
+						{
+							"_type": "block",
+							"_key": "km",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kl",
+									"text": "How information is used",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ko",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k16",
+									"href": "/contact"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k15",
+									"text": "We do not sell personal information or share it for cross-context behavioral advertising as those terms are defined under California law. To make a privacy request, send a message through our ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k17",
+									"text": "Contact page",
+									"marks": [
+										"k16"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k18",
+									"text": " and include ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k19",
+									"text": "Privacy request",
+									"marks": [
+										"code"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1a",
+									"text": " in your message. We may need to verify your request before acting on it. You may use an authorized agent where the law allows. We aim to respond within the time required by applicable law, generally 30–45 days.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kq",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kp",
+									"text": "Where the GDPR or UK GDPR applies, our legal bases are: our legitimate interests in operating, securing, and measuring the site; your consent where required for non-essential cookies or analytics; responding to a request you initiate; and compliance with legal obligations.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ks",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kr",
+									"text": "Sharing and external links",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ku",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kt",
+									"text": "We may share information with infrastructure providers such as our hosting and content-delivery providers that process it on our behalf, with professional advisers where necessary, or when required by law or to protect the site and its readers. We do not sell personal information.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "kw",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kv",
+									"text": "Articles link to official exchange, regulator, and educational websites. Those sites are operated by third parties and have their own privacy policies. A link does not give us control over what those sites collect, and you should review their policies before using them.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "ky",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kx",
+									"text": "Retention",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k10",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "kz",
+									"text": "Server logs are retained for a short operational period, generally up to 90 days, unless a longer period is needed to investigate abuse, secure the service, or meet a legal obligation. Contact messages are kept for as long as needed to handle your request and maintain reasonable editorial records. Theme preferences remain until you clear your browser cookies. Aggregate analytics are retained only as long as useful for understanding site performance.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k12",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k11",
+									"text": "Your privacy rights",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k14",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k13",
+									"text": "Depending on where you live, you may have rights under the GDPR/UK GDPR, the California Consumer Privacy Act as amended by the CPRA, or other U.S. state privacy laws. These can include the right to know what personal information is held, request access, request correction or deletion, request a portable copy, object to or restrict certain processing, withdraw consent, and be free from discrimination for exercising your rights.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1d",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1c",
+									"text": "If you are in the European Economic Area or the United Kingdom, you also have the right to complain to your local data-protection authority. California residents may contact the California Attorney General. Contact information for those authorities is available on their official websites.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1f",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1e",
+									"text": "Children",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1h",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1g",
+									"text": "The site is intended for a general audience interested in financial-market mechanics and is not directed to children under 13 (or under 16 where required by local law). We do not knowingly collect personal information from children. If you believe a child has sent us personal information, email us and we will delete it.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1j",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1i",
+									"text": "Changes to this policy",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1l",
+							"style": "normal",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1k",
+									"text": "We may update this policy as the site changes or as legal requirements evolve. The effective date at the top will be revised when we do. If a change is material, we will make that clear on this page.",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1n",
+							"style": "h2",
+							"markDefs": [],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1m",
+									"text": "Contact",
+									"marks": []
+								}
+							]
+						},
+						{
+							"_type": "block",
+							"_key": "k1v",
+							"style": "normal",
+							"markDefs": [
+								{
+									"_type": "link",
+									"_key": "k1p",
+									"href": "/contact"
+								},
+								{
+									"_type": "link",
+									"_key": "k1s",
+									"href": "/disclaimer"
+								}
+							],
+							"children": [
+								{
+									"_type": "span",
+									"_key": "k1o",
+									"text": "Questions about this policy can be sent through our ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k1q",
+									"text": "Contact page",
+									"marks": [
+										"k1p"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1r",
+									"text": ". For information about the limits of our content, see the ",
+									"marks": []
+								},
+								{
+									"_type": "span",
+									"_key": "k1t",
+									"text": "Editorial & Financial Disclaimer",
+									"marks": [
+										"k1s"
+									]
+								},
+								{
+									"_type": "span",
+									"_key": "k1u",
+									"text": ".",
+									"marks": []
+								}
+							]
 						}
 					]
 				}
